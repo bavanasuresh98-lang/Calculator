@@ -25,7 +25,7 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 
 ## OUTPUT
 
-![Output](output6.png)
+![Output](Output6.png)
 
 ## RESULT
 
