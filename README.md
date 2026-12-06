@@ -22,7 +22,9 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 10. Test the calculator with different arithmetic operations.
 
 ## PROGRAM
+
 ### index.html
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -34,199 +36,173 @@ To design and develop a simple calculator using HTML, CSS, and JavaScript to per
 </head>
 <body>
   <div class="calculator">
-    <p class="brand">CUTE CALC ♡</p>
-    <p class="model">ELECTRONIC CALCULATOR</p>
+    <h1>♡ Cute Calculator ♡</h1>
+    <p class="tagline">Simple, pink and pretty</p>
 
     <!-- Display field -->
-    <div class="screen">
-      <div class="flags"><span id="minusFlag">▬ MINUS</span><span id="memFlag">MEMORY</span></div>
-      <input type="text" id="display" value="0" readonly>
-    </div>
+    <input type="text" id="display" value="0" readonly>
 
-    <!-- Memory row -->
-    <div class="top-keys">
-      <button onclick="memRecall()">MRC</button>
-      <button onclick="memAdd(-1)">M−</button>
-      <button onclick="memAdd(1)">M+</button>
-      <button onclick="squareRoot()">√</button>
-      <button onclick="turnOff()">OFF</button>
-    </div>
-
-    <!-- Main keys -->
+    <!-- Buttons -->
     <div class="buttons">
-      <button class="del" onclick="clearDisplay()">AC</button>
-      <button class="del" onclick="clearEntry()">C</button>
-      <button class="fn" onclick="toggleSign()">+/−</button>
-      <button class="fn" onclick="percent()">%</button>
+      <button class="clear" onclick="clearDisplay()">AC</button>
+      <button class="clear" onclick="deleteLast()">DEL</button>
+      <button class="op" onclick="percent()">%</button>
+      <button class="op" onclick="press('/')">÷</button>
 
       <button onclick="press('7')">7</button>
       <button onclick="press('8')">8</button>
       <button onclick="press('9')">9</button>
-      <button class="op" onclick="press('/')">÷</button>
+      <button class="op" onclick="press('*')">×</button>
 
       <button onclick="press('4')">4</button>
       <button onclick="press('5')">5</button>
       <button onclick="press('6')">6</button>
-      <button class="op" onclick="press('*')">×</button>
+      <button class="op" onclick="press('-')">−</button>
 
       <button onclick="press('1')">1</button>
       <button onclick="press('2')">2</button>
       <button onclick="press('3')">3</button>
-      <button class="op" onclick="press('-')">−</button>
+      <button class="op" onclick="press('+')">+</button>
 
-      <button onclick="press('0')">0</button>
+      <button class="zero" onclick="press('0')">0</button>
       <button onclick="press('.')">.</button>
       <button class="equal" onclick="calculate()">=</button>
-      <button class="op" onclick="press('+')">+</button>
     </div>
   </div>
   <script src="script.js"></script>
 </body>
 </html>
 ```
+
 ### style.css
+
 ```css
 * { box-sizing: border-box; }
+
 body {
-  margin: 0; min-height: 100vh; display: grid; place-items: center;
-  background: #ffe9f0; font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffe9f0;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 }
+
 .calculator {
-  width: min(88vw, 300px); padding: 16px 16px 22px;
-  background: linear-gradient(160deg, #f9c3d2, #f2a2bb);
-  border: 4px solid #e58aa8; border-radius: 20px;
-  box-shadow: 0 10px 0 #d9748f, 0 18px 30px rgba(180, 60, 100, .25);
+  width: min(92vw, 330px);
+  padding: 22px 18px 20px;
+  background: linear-gradient(160deg, #fff5f8, #fbd3df);
+  border: 4px solid #f2a2bb;
+  border-radius: 26px;
+  box-shadow: 0 10px 0 #e58aa8, 0 18px 30px rgba(180, 60, 100, .2);
 }
-.brand { margin: 0; text-align: center; color: #fff; font-weight: bold; font-size: 1.3rem; letter-spacing: 2px; }
-.model { margin: 2px 0 12px; text-align: center; color: #fff; font-size: .62rem; letter-spacing: 1.5px; opacity: .9; }
-.screen {
-  background: #e3f1e9; border: 3px solid #c97a93; border-radius: 10px;
-  padding: 4px 12px 6px; margin-bottom: 14px;
+
+h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.35rem;
+  color: #b8366a;
 }
-.flags { display: flex; justify-content: space-between; min-height: 14px; font-size: .62rem; font-weight: bold; color: #1d3326; }
-#memFlag, #minusFlag { visibility: hidden; }
+
+.tagline {
+  margin: 4px 0 16px;
+  text-align: center;
+  font-size: .8rem;
+  color: #8a4a62;
+}
+
 #display {
-  width: 100%; height: 48px; padding: 0; border: 0; background: transparent; color: #1d3326;
-  text-align: right; font-size: 1.9rem; font-weight: bold; font-family: "Courier New", monospace;
+  width: 100%;
+  height: 70px;
+  padding: 0 16px;
+  margin-bottom: 16px;
+  background: #fff;
+  color: #5a2540;
+  border: 3px solid #f6a9bd;
+  border-radius: 16px;
+  text-align: right;
+  font-size: 1.9rem;
+  font-weight: bold;
+  font-family: inherit;
 }
-.top-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 12px; }
-.buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
 button {
-  border: 0; border-radius: 9px; padding: 17px 0; font-size: 1.25rem; font-family: inherit;
-  background: #f68fae; color: #fff; cursor: pointer; box-shadow: 0 3px 0 #c9617f;
+  padding: 16px 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: #5a2540;
+  font-size: 1.2rem;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #e7b3c4;
 }
+
 button:active { transform: translateY(3px); box-shadow: none; }
-.top-keys button { padding: 9px 0; font-size: .75rem; border-radius: 8px; background: #fff3f6; color: #6b2a40; box-shadow: 0 3px 0 #d58aa2; }
-.op, .fn { background: #fde0e8; color: #6b2a40; box-shadow: 0 3px 0 #d58aa2; }
-.del { background: #ff6f9b; box-shadow: 0 3px 0 #c9456f; }
-.equal { background: #e63e75; box-shadow: 0 3px 0 #a8264f; }
+
+.op    { background: #d9527f; color: #fff; box-shadow: 0 3px 0 #a93a60; }
+.clear { background: #f08bab; color: #4a1a2e; box-shadow: 0 3px 0 #c9617f; }
+.equal { background: #b8366a; color: #fff; box-shadow: 0 3px 0 #8c2450; }
+.zero  { grid-column: span 2; }
 ```
-### script.css
+
+### script.js
+
 ```javascript
 const display = document.getElementById("display");
-const memFlag = document.getElementById("memFlag");
-const minusFlag = document.getElementById("minusFlag");
-let memory = 0;
-let isOff = false;
-let lastWasMRC = false;
 
 // Add the clicked number or operator to the display
 function press(value) {
-  if (isOff) return;
-  lastWasMRC = false;
-  if (display.value === "0" && value !== ".") display.value = value;
-  else if (display.value === "Error") display.value = value;
-  else display.value += value;
+  if (display.value === "0" && value !== ".") {
+    display.value = value;
+  } else if (display.value === "Error") {
+    display.value = value;
+  } else {
+    display.value += value;
+  }
 }
 
-// Evaluate the arithmetic expression on the display
-function evaluate() {
-  const result = Function('"use strict"; return (' + display.value + ')')();
-  if (!isFinite(result)) throw new Error("Error");
-  return parseFloat(result.toPrecision(12));
-}
-
-// = button: show the calculated result
+// Evaluate the arithmetic expression and show the result
 function calculate() {
-  if (isOff) return;
-  try { display.value = evaluate(); } catch (e) { display.value = "Error"; }
+  try {
+    const result = Function('"use strict"; return (' + display.value + ')')();
+    display.value = isFinite(result) ? parseFloat(result.toPrecision(12)) : "Error";
+  } catch (e) {
+    display.value = "Error";
+  }
 }
 
-// AC: reset everything (also turns the calculator on)
+// AC button: reset the calculator
 function clearDisplay() {
-  isOff = false;
   display.value = "0";
 }
 
-// C: clear the last number entered
-function clearEntry() {
-  if (isOff) return;
-  display.value = display.value.replace(/\(?-?[\d.]+\)?$/, "") || "0";
+// DEL button: remove the last character
+function deleteLast() {
+  if (display.value === "Error" || display.value.length <= 1) {
+    display.value = "0";
+  } else {
+    display.value = display.value.slice(0, -1);
+  }
 }
 
-// +/− : change the sign of the last number
-function toggleSign() {
-  if (isOff) return;
-  const v = display.value;
-  if (/\(-[\d.]+\)$/.test(v)) display.value = v.replace(/\(-([\d.]+)\)$/, "$1");
-  else if (/^-[\d.]+$/.test(v)) display.value = v.slice(1);
-  else if (/^[\d.]+$/.test(v)) display.value = v === "0" ? v : "-" + v;
-  else display.value = v.replace(/([\d.]+)$/, "(-$1)");
-}
-
-// % : convert the last number to a percentage
+// % button: convert the last number into a percentage
 function percent() {
-  if (isOff) return;
   display.value = display.value.replace(/([\d.]+)$/, "($1/100)");
   calculate();
 }
-
-// √ : square root of the current value
-function squareRoot() {
-  if (isOff) return;
-  try {
-    const v = evaluate();
-    display.value = v < 0 ? "Error" : parseFloat(Math.sqrt(v).toPrecision(12));
-  } catch (e) { display.value = "Error"; }
-}
-
-// Memory keys
-function memAdd(sign) {
-  if (isOff) return;
-  try {
-    memory += sign * evaluate();
-    memFlag.style.visibility = "visible";
-  } catch (e) { display.value = "Error"; }
-}
-
-function memRecall() {
-  if (isOff) return;
-  if (lastWasMRC) {           // second press clears the memory
-    memory = 0;
-    memFlag.style.visibility = "hidden";
-    lastWasMRC = false;
-    return;
-  }
-  display.value = memory;
-  lastWasMRC = true;
-}
-
-// OFF: blank the screen (press AC to switch on)
-function turnOff() {
-  isOff = true;
-  display.value = "";
-  memFlag.style.visibility = "hidden";
-}
-
-// Show MINUS / MEMORY labels on the screen after every key press
-document.addEventListener("click", function () {
-  minusFlag.style.visibility = display.value.startsWith("-") ? "visible" : "hidden";
-  memFlag.style.visibility = memory !== 0 && !isOff ? "visible" : "hidden";
-});
 ```
+
 ## OUTPUT
 
-![Output](Output6.png)
+![Output](output6.png)
 
 ## RESULT
 
